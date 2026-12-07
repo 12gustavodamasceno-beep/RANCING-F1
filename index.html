@@ -6,56 +6,102 @@
 <meta name="theme-color" content="#08121b">
 <title>Racing F1</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08121b;color:#fff;font-family:Arial,sans-serif;touch-action:none}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08121b;color:#fff;font-family:'Segoe UI',Arial,sans-serif;touch-action:none}
 canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;top:env(safe-area-inset-top,8px);left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:4}
-.panel{background:#07111ddd;border:1px solid #ffffff35;border-radius:10px;padding:7px 11px;font-weight:bold;text-shadow:0 1px 2px #000;min-width:72px}
-#speed{font-size:21px}small{color:#bdcbd6}
+#hud{position:fixed;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:4}
+.hud-left,.hud-right{display:flex;gap:8px;align-items:flex-start}
+.panel{background:#07111ddd;border:1px solid #ffffff35;border-radius:10px;padding:7px 12px;font-weight:bold;text-shadow:0 1px 2px #000;min-width:78px;backdrop-filter:blur(4px)}
+#speed{font-size:22px;text-align:center}
+#pos{font-size:20px;text-align:center;color:#ffd166}
+small{color:#bdcbd6;font-size:11px;display:block;font-weight:normal}
+#speed small{display:inline}
+#minimap{background:#07111ddd;border:1px solid #ffffff35;border-radius:10px;width:96px;height:76px;display:block}
+#topBtns{position:fixed;top:68px;right:12px;display:flex;gap:6px;z-index:5}
+.top-btn{background:#0b172ddd;border:1px solid #ffffff55;color:white;border-radius:9px;padding:8px 11px;font-weight:bold;font-size:12px;cursor:pointer}
+.top-btn:active{background:#e32636}
+#lights{position:fixed;top:24%;left:50%;transform:translateX(-50%);background:#0a0e14ee;border:2px solid #444;border-radius:14px;padding:12px 18px;display:none;gap:12px;z-index:6;box-shadow:0 10px 30px #000c}
+.light{width:26px;height:26px;border-radius:50%;background:#2a1215;border:2px solid #555;transition:background .1s,box-shadow .1s}
+.light.on{background:#ff1e2d;box-shadow:0 0 18px #ff1e2d,0 0 32px #ff1e2d}
+.light.go{background:#2ee66b;box-shadow:0 0 18px #2ee66b}
 #controls{position:fixed;bottom:env(safe-area-inset-bottom,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:5}
-.cluster{display:flex;gap:9px}.ctrl{pointer-events:auto;width:66px;height:62px;background:#0b172ddd;border:1px solid #ffffff65;border-radius:14px;color:white;font-size:25px;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none}.pedal{width:78px;height:70px;font-size:14px}.active{background:#e32636!important}
-#camera,#pause{position:fixed;top:65px;z-index:5;background:#0b172ddd;border:1px solid #ffffff65;color:white;border-radius:9px;padding:9px 12px;font-weight:bold}#camera{right:12px}#pause{right:105px}
-#hint{position:fixed;bottom:92px;left:0;right:0;text-align:center;color:#ffffffb0;font-size:12px;pointer-events:none;z-index:3}
-#menu{position:fixed;inset:0;background:linear-gradient(135deg,#06111aeF,#10283beF);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;overflow:auto}
-#menuCard{width:min(470px,94vw);max-height:94vh;overflow:auto;background:#132331;border:1px solid #ffffff35;border-radius:18px;padding:20px;box-shadow:0 12px 50px #000b}
-h1{margin:0 0 4px;font-size:29px;letter-spacing:1px}#menuCard p{line-height:1.4}select,button{font-size:16px;border:0;border-radius:10px;padding:12px}select{width:100%;margin:12px 0;background:#edf3f8;color:#111}button{background:#e32636;color:white;font-weight:bold}#start{width:100%}.sub{color:#b8c9d7;font-size:12px}
+.cluster{display:flex;gap:10px}
+.ctrl{pointer-events:auto;width:68px;height:64px;background:#0b172dcc;border:1px solid #ffffff65;border-radius:14px;color:white;font-size:24px;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none}
+.pedal{width:82px;height:72px;font-size:13px;letter-spacing:.5px}
+.active{background:#e32636!important;border-color:#fff!important}
+#hint{position:fixed;bottom:92px;left:0;right:0;text-align:center;color:#ffffffa0;font-size:11px;pointer-events:none;z-index:3}
+#menu{position:fixed;inset:0;background:linear-gradient(135deg,#06111af2,#10283bf2);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;overflow:auto}
+#menuCard{width:min(490px,94vw);max-height:94vh;overflow:auto;background:#132331;border:1px solid #ffffff35;border-radius:18px;padding:22px;box-shadow:0 12px 50px #000b}
+h1{margin:0 0 4px;font-size:28px;letter-spacing:1.5px;color:#fff}
+.badge{display:inline-block;background:#e32636;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+#menuCard p{line-height:1.4;margin:10px 0}
+select,button#start{font-size:16px;border:0;border-radius:10px;padding:12px}
+select{width:100%;margin:8px 0 12px;background:#edf3f8;color:#111;font-weight:bold}
+button#start{width:100%;background:#e32636;color:white;font-weight:bold;cursor:pointer;letter-spacing:1px}
+button#start:hover{background:#ff2e40}
+#recordBox{background:#0b1724;border:1px solid #ffffff20;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;justify-content:space-between}
+#results{background:#0b1724;border-left:4px solid #ffd166;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;display:none}
+.sub{color:#b8c9d7;font-size:11px;margin-top:10px}
 #portrait{display:none;position:fixed;inset:0;background:#07111b;z-index:20;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:bold}
 @media(orientation:portrait){#portrait{display:flex}#menu{display:none!important}}
-@media(orientation:landscape) and (max-height:430px){#menuCard{padding:12px}h1{font-size:22px}#menuCard p{margin:7px 0}select{margin:7px 0;padding:8px}#controls{bottom:7px}.ctrl{height:52px;width:58px}.pedal{height:58px;width:70px}#hint{bottom:68px}}
+@media(orientation:landscape) and (max-height:430px){
+ #menuCard{padding:12px}h1{font-size:21px}#menuCard p{margin:6px 0}select{margin:6px 0;padding:8px}
+ #controls{bottom:7px}.ctrl{height:52px;width:58px}.pedal{height:58px;width:72px}#hint{bottom:68px}
+ #minimap{width:76px;height:60px}#topBtns{top:58px}
+}
 </style>
 </head>
 <body>
 <div id="portrait">↻<br><br>Gire o celular para jogar na horizontal</div>
-<div id="hud"><div class="panel"><div id="lap">VOLTA 1/3</div><small id="time">00:00.0</small></div><div class="panel" id="speed">0 <small>km/h</small></div><div class="panel" id="pos">P 1/5</div></div>
-<button id="camera">CÂMERA</button><button id="pause">PAUSAR</button>
-<div id="hint">◀ ▶ DIREÇÃO · FREAR · ACELERAR</div>
-<div id="controls"><div class="cluster"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><div class="cluster"><button class="ctrl pedal" id="brake">FREAR</button><button class="ctrl pedal" id="gas">ACELERAR</button></div></div>
-<div id="menu"><div id="menuCard"><h1>RACING F1</h1><small>PROTÓTIPO DE CORRIDA • MODO PAISAGEM</small><p>Escolha uma etapa do calendário:</p><select id="track"></select><button id="start">INICIAR CORRIDA</button><p class="sub">Os circuitos têm traçados e cenários estilizados inspirados nos locais reais. Ainda não são réplicas oficiais de engenharia.</p></div></div>
+
+<div id="hud">
+ <div class="hud-left">
+  <div class="panel"><div id="lap">VOLTA 1/3</div><small id="time">00:00.0</small></div>
+  <div class="panel" id="pos">P 1/5<small>POSIÇÃO</small></div>
+ </div>
+ <div class="panel" id="speed">0 <small>km/h</small></div>
+ <div class="hud-right">
+  <canvas id="minimap" width="120" height="95"></canvas>
+ </div>
+</div>
+
+<div id="topBtns">
+ <button class="top-btn" id="soundBtn">SOM: ON</button>
+ <button class="top-btn" id="pause">PAUSAR</button>
+ <button class="top-btn" id="camera">CÂMERA</button>
+</div>
+
+<div id="lights">
+ <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+</div>
+
+<div id="hint">◀ ▶ / A D DIREÇÃO · FREAR (S/▼) · ACELERAR (W/▲) · CÂMERA (C)</div>
+
+<div id="controls">
+ <div class="cluster"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div>
+ <div class="cluster"><button class="ctrl pedal" id="brake">FREAR</button><button class="ctrl pedal" id="gas">ACELERAR</button></div>
+</div>
+
+<div id="menu">
+ <div id="menuCard">
+  <div class="badge">TEMPORADA COMPLETA • 23 GRANDES PRÊMIOS</div>
+  <h1>RACING F1</h1>
+  <div id="results"></div>
+  <p>Escolha uma etapa do calendário:</p>
+  <select id="track"></select>
+  <div id="recordBox"><span>🏆 Melhor volta no circuito:</span><strong id="bestLapText">--:--.-</strong></div>
+  <button id="start">LARGAR PARA A CORRIDA</button>
+  <p class="sub">Dica: Antecipe as freadas usando o minimapa e evite sair para a grama para não perder tração.</p>
+ </div>
+</div>
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const tracks=[
-['Austrália','Melbourne','melbourne',[
-[-39,-23],[-32,-29],[-21,-31],[-8,-29],[5,-25],[19,-21],[31,-15],[37,-7],
-[36,1],[31,8],[25,13],[20,19],[12,24],[2,27],[-9,28],[-20,25],[-29,19],
-[-35,11],[-38,2],[-36,-7],[-31,-13],[-24,-17],[-16,-18],[-10,-14],[-8,-7],
-[-11,-1],[-19,1],[-27,-2],[-32,-9],[-36,-16]
-]],
-['China','Xangai','shanghai',[
-[-39,22],[-36,13],[-32,5],[-26,-1],[-19,-4],[-12,-5],[-7,-8],[-6,-15],
-[-11,-21],[-18,-23],[-24,-20],[-27,-14],[-26,-7],[-21,-1],[-14,3],[-6,5],
-[3,7],[12,10],[20,13],[27,16],[34,17],[38,12],[37,4],[32,-3],[25,-8],
-[18,-12],[12,-17],[8,-23],[3,-28],[-5,-30],[-14,-27],[-21,-21],[-25,-14],
-[-24,-7],[-18,-2],[-10,1],[-2,2],[7,1],[16,-1],[25,-4],[33,-8],[38,-14],
-[39,-22],[33,-27],[24,-29],[14,-29],[4,-28],[-7,-26],[-18,-23],[-29,-18],
-[-36,-10],[-39,0]
-]],
-['Japão','Suzuka','suzuka',[
-[34,24],[25,26],[15,25],[7,20],[2,13],[-4,9],[-11,10],[-17,15],[-24,16],
-[-30,11],[-32,3],[-29,-5],[-23,-10],[-15,-12],[-8,-10],[-2,-5],[5,-1],
-[13,-1],[20,-5],[25,-12],[26,-20],[21,-25],[13,-27],[5,-25],[-2,-20],
-[-7,-13],[-9,-5],[-8,3],[-5,10],[-1,16],[4,21],[10,25],[17,28],[24,28],
-[31,26]
-]],
+['Austrália','Melbourne','melbourne',[[-39,-23],[-32,-29],[-21,-31],[-8,-29],[5,-25],[19,-21],[31,-15],[37,-7],[36,1],[31,8],[25,13],[20,19],[12,24],[2,27],[-9,28],[-20,25],[-29,19],[-35,11],[-38,2],[-36,-7],[-31,-13],[-24,-17],[-16,-18],[-10,-14],[-8,-7],[-11,-1],[-19,1],[-27,-2],[-32,-9],[-36,-16]]],
+['China','Xangai','shanghai',[[-39,22],[-36,13],[-32,5],[-26,-1],[-19,-4],[-12,-5],[-7,-8],[-6,-15],[-11,-21],[-18,-23],[-24,-20],[-27,-14],[-26,-7],[-21,-1],[-14,3],[-6,5],[3,7],[12,10],[20,13],[27,16],[34,17],[38,12],[37,4],[32,-3],[25,-8],[18,-12],[12,-17],[8,-23],[3,-28],[-5,-30],[-14,-27],[-21,-21],[-25,-14],[-24,-7],[-18,-2],[-10,1],[-2,2],[7,1],[16,-1],[25,-4],[33,-8],[38,-14],[39,-22],[33,-27],[24,-29],[14,-29],[4,-28],[-7,-26],[-18,-23],[-29,-18],[-36,-10],[-39,0]]],
+['Japão','Suzuka','suzuka',[[34,24],[25,26],[15,25],[7,20],[2,13],[-4,9],[-11,10],[-17,15],[-24,16],[-30,11],[-32,3],[-29,-5],[-23,-10],[-15,-12],[-8,-10],[-2,-5],[5,-1],[13,-1],[20,-5],[25,-12],[26,-20],[21,-25],[13,-27],[5,-25],[-2,-20],[-7,-13],[-9,-5],[-8,3],[-5,10],[-1,16],[4,21],[10,25],[17,28],[24,28],[31,26]]],
 ['Estados Unidos','Miami','miami',[[-38,-25],[-12,-30],[12,-26],[35,-12],[36,12],[17,28],[-12,29],[-34,13],[-24,-2],[1,-6],[20,4]]],
 ['Canadá','Montreal','montreal',[[-36,-20],[-8,-28],[20,-24],[37,-8],[30,12],[10,26],[-18,25],[-38,8],[-18,-1],[5,4]]],
 ['Mônaco','Monte Carlo','monaco',[[-30,-20],[-8,-29],[16,-22],[30,-8],[20,5],[32,18],[12,28],[-10,20],[-28,7],[-36,-5]]],
@@ -70,182 +116,4 @@ const tracks=[
 ['Azerbaijão','Baku','baku',[[-38,-20],[-12,-28],[15,-25],[38,-10],[33,9],[16,26],[-10,24],[-34,10],[-22,-3]]],
 ['Malásia','Sepang','sepang',[[-36,-22],[-14,-30],[12,-27],[35,-12],[34,10],[12,29],[-14,27],[-38,10],[-22,-2],[5,1]]],
 ['Singapura','Marina Bay','singapore',[[-34,-24],[-8,-30],[20,-22],[36,-4],[25,16],[5,28],[-20,24],[-38,5],[-20,-5],[5,1]]],
-['Estados Unidos','Austin','austin',[[-36,-25],[-12,-31],[12,-25],[35,-10],[28,8],[8,25],[-15,29],[-36,10],[-20,-3],[4,1]]],
-['México','Cidade do México','mexico',[[-36,-22],[-12,-30],[16,-25],[37,-8],[29,14],[6,28],[-20,23],[-38,5],[-18,-4],[8,2]]],
-['Brasil','São Paulo • Interlagos','interlagos',[[-34,-5],[-27,-28],[-8,-36],[17,-31],[34,-13],[28,7],[10,14],[5,31],[-13,35],[-33,21],[-42,4]]],
-['Estados Unidos','Las Vegas','vegas',[[-38,-24],[-12,-30],[18,-24],[38,-8],[30,12],[10,28],[-18,24],[-38,6],[-20,-4],[4,1]]],
-['Catar','Lusail','lusail',[[-36,-24],[-10,-30],[18,-24],[37,-8],[30,15],[8,28],[-18,25],[-38,7]]],
-['Abu Dhabi','Yas Marina','yasmarina',[[-36,-22],[-12,-30],[14,-25],[36,-10],[34,12],[15,27],[-12,28],[-36,10],[-22,-4],[2,1]]]
-];
-
-const select=document.getElementById('track');
-tracks.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${String(i+1).padStart(2,'0')} • ${t[0]} — ${t[1]}`;select.appendChild(o)});
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b7d0);scene.fog=new THREE.Fog(0x91b7d0,105,300);
-const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,600);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x435344,2.0));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const grass=mat(0x397b43),asphalt=mat(0x30343a),white=mat(0xf2f2ed),red=mat(0xd92732),dark=mat(0x14191e),glass=mat(0x162b3b,.2),runoff=mat(0xb7b0a0);
-let curve,car,carPos=0,speed=0,elapsed=0,lap=1,lapStartTime=0,lapMaxSpeed=3,camMode=0,playing=false,paused=false,last=performance.now(),roadWidth=12;
-const keys={left:false,right:false,gas:false,brake:false};
-
-function mark(obj){obj.userData.world=true;scene.add(obj);return obj}
-function roadMesh(points){
- const pts=points.map(p=>new THREE.Vector3(p[0],.08,p[1]));curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');
- const n=480,verts=[],inds=[];
- for(let i=0;i<=n;i++){const t=i/n,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);for(const s of [-1,1]){const v=p.clone().addScaledVector(side,s*roadWidth/2);verts.push(v.x,v.y,v.z)}}
- for(let i=0;i<n;i++){let a=i*2,b=a+1,c=a+2,d=a+3;inds.push(a,c,b,b,c,d)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,asphalt);m.receiveShadow=true;mark(m);
- // runoff apron and kerbs, alternating red/white blocks
- for(let side of [-1,1]){
-  for(let i=0;i<180;i++){const t=i/180,p=curve.getPointAt(t),tan=curve.getTangentAt(t),v=new THREE.Vector3(-tan.z,0,tan.x);
-   const apron=new THREE.Mesh(new THREE.BoxGeometry(1.1,.035,1.05),runoff);apron.position.copy(p).addScaledVector(v,side*(roadWidth/2+1.35));apron.position.y=.055;apron.rotation.y=Math.atan2(tan.x,tan.z);mark(apron);
-   const kerb=new THREE.Mesh(new THREE.BoxGeometry(.72,.16,1.05),i%2?white:red);kerb.position.copy(p).addScaledVector(v,side*(roadWidth/2+.42));kerb.position.y=.16;kerb.rotation.y=Math.atan2(tan.x,tan.z);mark(kerb);
-  }
- }
-}
-function buildCar(color=0xe32636){
- const group=new THREE.Group();
- const paint=mat(color,.24),carbon=mat(0x101419,.48),rubber=mat(0x080a0c,.98);
- const metal=mat(0x8b9299,.32),darkMetal=mat(0x303840,.42),visor=mat(0x0b2436,.18);
- const add=(geo,material,x,y,z,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;group.add(m);return m};
- // Low central chassis and sculpted monocoque
- add(new THREE.BoxGeometry(.88,.38,2.55),paint,0,.58,.05);
- const tub=add(new THREE.SphereGeometry(1,24,16),paint,0,.72,-.55);tub.scale.set(.53,.42,1.28);
- const nose=add(new THREE.ConeGeometry(.43,2.55,5),paint,0,.52,-2.12,Math.PI/2,0,Math.PI/4);nose.scale.set(1,.72,1);
- // Engine cover, air intake and rear bodywork
- const engine=add(new THREE.CapsuleGeometry(.39,1.35,5,12),paint,0,.91,.95,Math.PI/2);engine.scale.set(1,.72,1);
- add(new THREE.TorusGeometry(.25,.075,8,18),carbon,0,1.43,.52,Math.PI/2);
- add(new THREE.BoxGeometry(.26,.32,.38),carbon,0,1.12,.72);
- // Cockpit opening, seat and driver helmet
- add(new THREE.SphereGeometry(.43,20,14),carbon,0,.96,-.12).scale.set(.78,.34,1.18);
- add(new THREE.SphereGeometry(.255,18,14),mat(0xd8dce0,.3),0,1.16,-.25).scale.set(.9,1.05,.9);
- add(new THREE.SphereGeometry(.22,18,12),visor,0,1.2,-.28).scale.set(1,.55,.9);
- // Halo: two side arms and curved front bar
- for(const x of [-.36,.36])add(new THREE.CylinderGeometry(.035,.035,.62,8),carbon,x,1.22,-.25,-.28,0,x*-.35);
- add(new THREE.TorusGeometry(.39,.035,8,28,Math.PI),carbon,0,1.38,-.25,Math.PI,0,Math.PI);
- // Sidepods with dark cooling inlets and floor
- for(const side of [-1,1]){
-  add(new THREE.BoxGeometry(.48,.34,1.35),paint,side*.69,.57,.12);
-  add(new THREE.BoxGeometry(.04,.19,.68),carbon,side*.94,.69,.12);
-  add(new THREE.BoxGeometry(.12,.13,2.65),carbon,side*.48,.31,.1);
-  // mirrors and suspension wishbones
-  add(new THREE.BoxGeometry(.24,.12,.18),carbon,side*.61,1.03,-.82);
-  for(const z of [-1.15,1.12]){
-   add(new THREE.CylinderGeometry(.025,.025,1.05,6),darkMetal,side*.72,.53,z,0,0,side*.5);
-   add(new THREE.CylinderGeometry(.022,.022,.75,6),darkMetal,side*.88,.43,z+.12,0,0,-side*.45);
-  }
- }
- // Four slick tyres, rims and brake hubs
- for(const z of [-1.25,1.22])for(const side of [-1,1]){
-  const front=z<0,rad=front?.39:.46,x=side*(front?1.02:1.0);
-  const wheel=add(new THREE.CylinderGeometry(rad,rad,.34,28),rubber,x,rad+.18,z,0,0,Math.PI/2);
-  add(new THREE.CylinderGeometry(rad*.48,rad*.48,.355,24),metal,x,rad+.18,z,0,0,Math.PI/2);
-  add(new THREE.CylinderGeometry(rad*.22,rad*.22,.37,16),darkMetal,x,rad+.18,z,0,0,Math.PI/2);
-  for(let k=0;k<6;k++){const ang=k*Math.PI/3;add(new THREE.BoxGeometry(.035,.22,.035),darkMetal,x+side*.19,rad+.18+Math.sin(ang)*rad*.25,z+Math.cos(ang)*rad*.25,ang,0,0)}
- }
- // Multi-element front wing and endplates
- add(new THREE.BoxGeometry(2.65,.11,.38),carbon,0,.36,-2.65);
- add(new THREE.BoxGeometry(2.35,.075,.25),darkMetal,0,.49,-2.52);
- for(const side of [-1,1])add(new THREE.BoxGeometry(.08,.42,.48),carbon,side*1.29,.49,-2.62);
- // Rear wing, uprights and endplates
- add(new THREE.BoxGeometry(2.18,.12,.42),carbon,0,1.34,1.85);
- add(new THREE.BoxGeometry(2.02,.08,.3),darkMetal,0,1.51,1.83);
- for(const side of [-1,1])add(new THREE.BoxGeometry(.09,.48,.52),carbon,side*1.05,1.25,1.83);
- add(new THREE.BoxGeometry(.12,.48,.12),carbon,0,1.08,1.57);
- // Rear diffuser and small aerodynamic details
- add(new THREE.BoxGeometry(1.2,.18,.58),carbon,0,.34,1.75);
- for(let i=-2;i<=2;i++)add(new THREE.BoxGeometry(.035,.16,.55),darkMetal,i*.2,.29,1.77);
- // Number panel and subtle racing stripes
- add(new THREE.BoxGeometry(.42,.025,.5),white,0,.91,.72);
- add(new THREE.BoxGeometry(.07,.025,1.35),white,0,.79,.12);
- return group;
-}
-function addGrandstand(t,sideOffset=17){
- const p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);
- const stand=new THREE.Group();for(let r=0;r<4;r++){const step=new THREE.Mesh(new THREE.BoxGeometry(13,.55,1.15),mat(r%2?0x7c8992:0x596774));step.position.set(0,1+r*.58,-1.2+r*.65);stand.add(step)}
- const roof=new THREE.Mesh(new THREE.BoxGeometry(14,.28,4.5),mat(0x273440));roof.position.y=3.7;stand.add(roof);
- stand.position.copy(p).addScaledVector(side,sideOffset);stand.position.y=.2;stand.rotation.y=Math.atan2(tan.x,tan.z);mark(stand);
-}
-function addWorld(){
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(650,650),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.1;ground.receiveShadow=true;mark(ground);
- const pts=tracks[Number(select.value)][3];roadMesh(pts);
- // pit complex, pit lane buildings, control tower
- for(let i=0;i<3;i++){const t=(.02+i*.018)%1,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const building=new THREE.Mesh(new THREE.BoxGeometry(16,4.5,5),mat(i===1?0x9ba7af:0x586675));building.position.copy(p).addScaledVector(side,18);building.position.y=2.2;building.rotation.y=Math.atan2(tan.x,tan.z);mark(building);const roof=new THREE.Mesh(new THREE.BoxGeometry(16,.4,5.3),mat(0x26323c));roof.position.copy(building.position);roof.position.y=4.6;roof.rotation.y=building.rotation.y;mark(roof)}
- const selected=Number(select.value);
- const standCount=selected===0?9:(selected===1?8:10);
- for(let i=0;i<standCount;i++)addGrandstand((.055+i*(.89/standCount))%1,i%2?19:-19);
- for(let i=0;i<56;i++){const t=i/56,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.28,1.8,7),mat(0x65452d));trunk.position.y=.9;const top=new THREE.Mesh(new THREE.ConeGeometry(1.25,3.4,7),mat(0x205a32));top.position.y=3;tree.add(trunk,top);tree.position.copy(p).addScaledVector(side,(i%2?1:-1)*(25+(i%4)*2));mark(tree)}
- // distant city blocks to make the skyline less empty
- for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=70+(i%3)*8,b=new THREE.Mesh(new THREE.BoxGeometry(5+(i%3)*2,5+(i%5)*2,5),mat(i%2?0x7d8992:0x65717b));b.position.set(Math.cos(a)*r,2+((i%5)*1.1),Math.sin(a)*r);mark(b)}
-}
-function clearWorld(){for(let i=scene.children.length-1;i>=0;i--){const o=scene.children[i];if(o.userData.world||o===car)scene.remove(o)}}
-function rebuild(){clearWorld();addWorld();car=buildCar();scene.add(car);carPos=0;speed=0;lap=1;elapsed=0;lapStartTime=0;
- // Set a circuit-specific speed cap so a clean lap takes about 70–80 seconds.
- lapMaxSpeed=curve.getLength()/74;
- const startPoint=curve.getPointAt(0),startTangent=curve.getTangentAt(0);
- car.position.set(startPoint.x,.1,startPoint.z);
- vehicleHeading=Math.atan2(-startTangent.x,-startTangent.z);
- car.rotation.y=vehicleHeading;previousTrackProgress=0;hasStartedProgress=false;
- document.getElementById('lap').textContent='VOLTA 1/3';document.getElementById('time').textContent='00:00.0'}
-function bind(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('active')},off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('active')};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(x=>el.addEventListener(x,off))}
-bind('left','left');bind('right','right');bind('gas','gas');bind('brake','brake');
-document.getElementById('camera').onclick=()=>camMode=(camMode+1)%3;
-document.getElementById('pause').onclick=()=>{if(!playing)return;paused=!paused;document.getElementById('pause').textContent=paused?'CONTINUAR':'PAUSAR';if(!paused)last=performance.now()};
-document.getElementById('start').onclick=async()=>{
- try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}
- try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}
- rebuild();playing=true;paused=false;document.getElementById('pause').textContent='PAUSAR';document.getElementById('menu').style.display='none';last=performance.now();
-};
-let vehicleHeading=0, previousTrackProgress=0, hasStartedProgress=false;
-function nearestTrackProgress(pos){
- let bestT=0,bestD=Infinity;
- // Search the whole centreline; enough samples for this compact prototype.
- for(let i=0;i<500;i++){
-  const t=i/500,p=curve.getPointAt(t),dx=pos.x-p.x,dz=pos.z-p.z,d=dx*dx+dz*dz;
-  if(d<bestD){bestD=d;bestT=t}
- }
- return {t:bestT,d:Math.sqrt(bestD)};
-}
-function update(dt){
- if(!playing||paused||!curve)return;
- elapsed+=dt;
- const accel=keys.gas?lapMaxSpeed*1.25:0,braking=keys.brake?lapMaxSpeed*3.2:0;
- speed+=(accel-braking-speed*1.25)*dt;
- speed=THREE.MathUtils.clamp(speed,0,lapMaxSpeed);
-
- // The car now moves under its own heading. Track geometry no longer steers it.
- const steer=(keys.left?1:0)-(keys.right?1:0);
- const steeringStrength=(.35+speed/Math.max(lapMaxSpeed,.1))*.72;
- vehicleHeading+=steer*steeringStrength*dt*(speed>1?1:0);
- const forwardX=-Math.sin(vehicleHeading),forwardZ=-Math.cos(vehicleHeading);
- car.position.x+=forwardX*speed*dt;
- car.position.z+=forwardZ*speed*dt;
- car.position.y=.1;
- car.rotation.y=vehicleHeading;
-
- // Track proximity affects grip and speed, but never pulls the car back onto the racing line.
- const nearest=nearestTrackProgress(car.position);
- if(nearest.d>roadWidth*.72)speed=Math.max(0,speed-18*dt);
- else if(nearest.d>roadWidth*.52)speed=Math.max(0,speed-5*dt);
-
- if(hasStartedProgress&&previousTrackProgress>.88&&nearest.t<.12&&speed>lapMaxSpeed*.3){
-  lap++;lapStartTime=elapsed;document.getElementById('lap').textContent='VOLTA '+Math.min(lap,3)+'/3';
-  if(lap>3){playing=false;document.getElementById('menu').style.display='flex';document.querySelector('#menuCard p').textContent='Corrida concluída! Escolha outro circuito.'}
- }
- previousTrackProgress=nearest.t;hasStartedProgress=true;
-
- document.getElementById('speed').innerHTML=Math.round((speed/Math.max(lapMaxSpeed,.1))*325)+' <small>km/h</small>';
- const lapSeconds=elapsed-lapStartTime;
- document.getElementById('time').textContent=new Date(lapSeconds*1000).toISOString().slice(14,19)+'.'+Math.floor((lapSeconds%1)*10);
- let offset,lookAt;
- if(camMode===0){offset=new THREE.Vector3(0,6.5,13).applyAxisAngle(new THREE.Vector3(0,1,0),vehicleHeading);lookAt=car.position.clone().add(new THREE.Vector3(0,1,-7).applyAxisAngle(new THREE.Vector3(0,1,0),vehicleHeading))}
- else if(camMode===1){offset=new THREE.Vector3(0,2.2,-.1).applyAxisAngle(new THREE.Vector3(0,1,0),vehicleHeading);lookAt=car.position.clone().add(new THREE.Vector3(0,1,-18).applyAxisAngle(new THREE.Vector3(0,1,0),vehicleHeading))}
- else{offset=new THREE.Vector3(0,27,2);lookAt=car.position}
- camera.position.lerp(car.position.clone().add(offset),.11);camera.lookAt(lookAt);
-}
-function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script>
-</body>
-</html>
+['Estados Unidos','Austin','austin',[[-36,-25],[-12,-31],[12,-25],[35,-
