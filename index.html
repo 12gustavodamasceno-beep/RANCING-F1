@@ -2,17 +2,41 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Racing F1 — Melbourne</title>
+<title>Racing F1 — Temporada 2026</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:Arial,sans-serif}canvas{display:block}
 #hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:7px;pointer-events:none;z-index:2}.panel{background:#07111ddd;border:1px solid #ffffff35;border-radius:10px;padding:8px 10px;font-weight:bold;text-shadow:0 1px 2px #000}#speed{font-size:21px}
 #menu{position:fixed;inset:0;z-index:5;background:linear-gradient(#06111acc,#06111af2);display:flex;align-items:center;justify-content:center;padding:18px}#menuCard{width:min(440px,100%);background:#132331;border:1px solid #ffffff38;border-radius:18px;padding:22px;box-shadow:0 12px 50px #0009}h1{margin:0 0 5px;font-size:30px;letter-spacing:1px}small{color:#b8c9d7}select,button{font-size:16px;border:0;border-radius:10px;padding:12px}select{width:100%;margin:17px 0;background:#edf3f8;color:#111}button{background:#e32636;color:white;font-weight:bold}#start{width:100%}
 #controls{position:fixed;z-index:3;bottom:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.cluster{display:flex;gap:9px}.ctrl{pointer-events:auto;width:64px;height:60px;background:#0b172ddd;border:1px solid #ffffff66;border-radius:14px;color:white;font-size:24px;touch-action:none;user-select:none}.pedal{width:76px;height:68px;font-size:14px}.active{background:#e32636!important}#camera{position:fixed;z-index:3;right:12px;top:68px;background:#0b172ddd;border:1px solid #ffffff66;color:white;border-radius:9px;padding:9px}#hint{position:fixed;z-index:2;bottom:92px;left:0;right:0;text-align:center;color:#ffffffb0;font-size:12px;pointer-events:none}
 </style></head><body>
-<div id="hud"><div class="panel"><div id="lap">VOLTA 1/3</div><small id="time">00:00.0</small></div><div class="panel" id="speed">0 <small>km/h</small></div><div class="panel" id="pos">P 1/5</div></div>
-<button id="camera">CÂMERA</button><div id="hint">Segure ◀ ▶ para direcionar o carro</div>
+<div id="hud"><div class="panel"><div id="lap">VOLTA 1/3</div><small id="time">00:00.0</small><br><small id="trackLabel">AUSTRÁLIA • ALBERT PARK</small></div><div class="panel" id="speed">0 <small>km/h</small></div><div class="panel" id="pos">P 1/5</div></div>
+<button id="camera">CÂMERA</button><div id="hint">Use ◀ ▶ para virar • acelere e freie manualmente</div>
 <div id="controls"><div class="cluster"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><div class="cluster"><button class="ctrl pedal" id="brake">FREAR</button><button class="ctrl pedal" id="gas">ACELERAR</button></div></div>
-<div id="menu"><div id="menuCard"><h1>RACING F1</h1><small>Protótipo 3D • Temporada 2026</small><p>Primeira etapa: GP da Austrália</p><select id="track"><option value="melbourne">Austrália • Albert Park</option><option value="interlagos">Brasil • Interlagos</option><option value="monza">Itália • Monza</option><option value="silverstone">Inglaterra • Silverstone</option><option value="monaco">Mônaco • Monte Carlo</option></select><button id="start">INICIAR CORRIDA</button><p><small>Projeto independente inspirado em jogos de corrida. Circuitos em desenvolvimento; este traçado é uma versão aproximada de Albert Park.</small></p></div></div>
+<div id="menu"><div id="menuCard"><h1>RACING F1</h1><small>Protótipo 3D • Calendário 2026</small><p>23 etapas • escolha qualquer circuito</p><select id="track">
+<option value="melbourne">01 • 🇦🇺 Austrália — Albert Park</option>
+<option value="shanghai">02 • 🇨🇳 China — Xangai</option>
+<option value="suzuka">03 • 🇯🇵 Japão — Suzuka</option>
+<option value="miami">04 • 🇺🇸 Miami — Miami International</option>
+<option value="montreal">05 • 🇨🇦 Canadá — Gilles-Villeneuve</option>
+<option value="monaco">06 • 🇲🇨 Mônaco — Monte Carlo</option>
+<option value="barcelona">07 • 🇪🇸 Espanha — Barcelona-Catalunya</option>
+<option value="spielberg">08 • 🇦🇹 Áustria — Red Bull Ring</option>
+<option value="silverstone">09 • 🇬🇧 Reino Unido — Silverstone</option>
+<option value="spa">10 • 🇧🇪 Bélgica — Spa-Francorchamps</option>
+<option value="hungaroring">11 • 🇭🇺 Hungria — Hungaroring</option>
+<option value="zandvoort">12 • 🇳🇱 Países Baixos — Zandvoort</option>
+<option value="monza">13 • 🇮🇹 Itália — Monza</option>
+<option value="madrid">14 • 🇪🇸 Espanha — Madrid</option>
+<option value="baku">15 • 🇦🇿 Azerbaijão — Baku</option>
+<option value="sepang">16 • 🇲🇾 Malásia — Sepang</option>
+<option value="singapore">17 • 🇸🇬 Singapura — Marina Bay</option>
+<option value="austin">18 • 🇺🇸 Estados Unidos — Circuit of the Americas</option>
+<option value="mexico">19 • 🇲🇽 México — Hermanos Rodríguez</option>
+<option value="interlagos">20 • 🇧🇷 Brasil — Interlagos</option>
+<option value="vegas">21 • 🇺🇸 Las Vegas — Strip Circuit</option>
+<option value="lusail">22 • 🇶🇦 Catar — Lusail</option>
+<option value="yasmarina">23 • 🇦🇪 Abu Dhabi — Yas Marina</option>
+</select><button id="start">INICIAR CORRIDA</button><p><small>Projeto independente inspirado em jogos de corrida. Os circuitos desta versão são protótipos visuais inspirados nos locais reais; os traçados ainda serão refinados.</small></p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5df);scene.fog=new THREE.Fog(0x9bc5df,110,330);
@@ -20,7 +44,7 @@ const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,600);const
 scene.add(new THREE.HemisphereLight(0xffffff,0x50634b,2.0));const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(-45,80,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(c,r=.82)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const grass=mat(0x397c48),asphalt=mat(0x30343a,.95),white=mat(0xf2f2ed),red=mat(0xd92732),dark=mat(0x14191e),carPaint=mat(0xe31c35,.32),glass=mat(0x162b3b,.2),water=mat(0x397f9e,.28),standMat=mat(0x7d8994),yellow=mat(0xf1c84b);
-let curve,roadWidth=12,car,carPos=0,speed=0,steer=0,elapsed=0,lap=1,camMode=0,playing=false,trackName='melbourne',last=performance.now(),lateral=0;
+let curve,roadWidth=12,car,carPos=0,speed=0,steer=0,elapsed=0,lap=1,camMode=0,playing=false,trackName='melbourne',last=performance.now(),carWorldPos=new THREE.Vector3(),heading=0,previousTrackT=0;
 const keys={left:false,right:false,gas:false,brake:false};
 const layouts={
 melbourne:[[-38,-18],[-27,-34],[-7,-39],[15,-34],[34,-20],[39,-3],[31,9],[38,23],[24,34],[4,36],[-11,29],[-24,34],[-39,23],[-42,7],[-32,-3],[-23,5],[-13,0],[-6,-13],[8,-17],[21,-10],[23,5],[12,16],[-5,18],[-20,12],[-30,1]],
@@ -28,6 +52,11 @@ interlagos:[[-34,-5],[-27,-28],[-8,-36],[17,-31],[34,-13],[28,7],[10,14],[5,31],
 monza:[[-38,-24],[0,-29],[38,-24],[43,-5],[35,20],[8,28],[-25,24],[-42,8],[-38,-24]],
 silverstone:[[-34,-25],[-8,-34],[18,-29],[38,-12],[32,12],[12,31],[-15,34],[-38,18],[-44,-3]],
 monaco:[[-24,-18],[-5,-27],[20,-22],[31,-7],[20,5],[29,20],[8,29],[-13,20],[-29,6],[-34,-8]]};
+const calendarTracks=['melbourne','shanghai','suzuka','miami','montreal','monaco','barcelona','spielberg','silverstone','spa','hungaroring','zandvoort','monza','madrid','baku','sepang','singapore','austin','mexico','interlagos','vegas','lusail','yasmarina'];
+// Formas provisórias próprias para cada etapa ainda sem desenho manual do traçado.
+function makeLayout(seed){const pts=[],count=28;for(let i=0;i<count;i++){const a=(i/count)*Math.PI*2;const r=1+0.19*Math.sin(2*a+seed*.71)+0.12*Math.cos(3*a+seed*.43)+0.075*Math.sin(5*a+seed);let x=Math.cos(a)*r*(34+(seed%4)*1.7);let z=Math.sin(a)*r*(25+((seed*3)%5)*1.6);x+=Math.sin(a*2+seed)*5;z+=Math.cos(a*3+seed*.4)*3;pts.push([x,z]);}return pts;}
+calendarTracks.forEach((key,i)=>{if(!layouts[key])layouts[key]=makeLayout(i+2)});
+const trackLabels={melbourne:'Austrália • Albert Park',shanghai:'China • Xangai',suzuka:'Japão • Suzuka',miami:'Miami • Miami International',montreal:'Canadá • Gilles-Villeneuve',monaco:'Mônaco • Monte Carlo',barcelona:'Espanha • Barcelona-Catalunya',spielberg:'Áustria • Red Bull Ring',silverstone:'Reino Unido • Silverstone',spa:'Bélgica • Spa-Francorchamps',hungaroring:'Hungria • Hungaroring',zandvoort:'Países Baixos • Zandvoort',monza:'Itália • Monza',madrid:'Espanha • Madrid',baku:'Azerbaijão • Baku',sepang:'Malásia • Sepang',singapore:'Singapura • Marina Bay',austin:'Estados Unidos • Circuit of the Americas',mexico:'México • Hermanos Rodríguez',interlagos:'Brasil • Interlagos',vegas:'Las Vegas • Strip Circuit',lusail:'Catar • Lusail',yasmarina:'Abu Dhabi • Yas Marina'};
 function box(w,h,d,material,x,y,z,rot=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.y=rot;m.castShadow=true;m.receiveShadow=true;m.userData.world=true;scene.add(m);return m}
 function roadMesh(points){const pts=points.map(p=>new THREE.Vector3(p[0],.09,p[1]));curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');const n=480,verts=[],inds=[];for(let i=0;i<=n;i++){const t=i/n,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);for(const s of [-1,1]){const v=p.clone().addScaledVector(side,s*roadWidth/2);verts.push(v.x,v.y,v.z)}}for(let i=0;i<n;i++){const a=i*2,b=a+1,c=a+2,d=a+3;inds.push(a,c,b,b,c,d)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,asphalt);m.receiveShadow=true;m.userData.world=true;scene.add(m);
 // zebras vermelhas e brancas nas duas bordas
@@ -48,10 +77,27 @@ for(let i=0;i<8;i++){const t=i/8,p=curve.getPointAt(t),tan=curve.getTangentAt(t)
 function addOtherDetails(){for(let i=0;i<50;i++){const t=i/50,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const pos=p.clone().addScaledVector(side,(i%2?1:-1)*(20+(i%3)*3));const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.28,2,7),mat(0x65452d));trunk.position.set(pos.x,1,pos.z);const top=new THREE.Mesh(new THREE.ConeGeometry(1.35,4,7),mat(0x205a32));top.position.set(pos.x,3.5,pos.z);trunk.userData.world=top.userData.world=true;scene.add(trunk,top)}}
 function clearWorld(){for(let i=scene.children.length-1;i>=0;i--)if(scene.children[i].userData.world)scene.remove(scene.children[i])}
 function addWorld(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.09;ground.receiveShadow=true;ground.userData.world=true;scene.add(ground);roadMesh(layouts[trackName]);if(trackName==='melbourne'){addLake();addMelbourneDetails()}else addOtherDetails()}
-function rebuild(){clearWorld();trackName=document.getElementById('track').value;addWorld();if(car)scene.remove(car);car=buildCar();scene.add(car);carPos=0;speed=0;lap=1;elapsed=0;lateral=0;document.getElementById('lap').textContent='VOLTA 1/3'}
+function rebuild(){clearWorld();trackName=document.getElementById('track').value;addWorld();if(car)scene.remove(car);car=buildCar();scene.add(car);carPos=0;speed=0;lap=1;elapsed=0;carWorldPos.copy(curve.getPointAt(0));carWorldPos.y=.1;const initialDir=curve.getTangentAt(0);heading=Math.atan2(-initialDir.x,-initialDir.z);previousTrackT=0;car.position.copy(carWorldPos);car.rotation.y=heading;document.getElementById('lap').textContent='VOLTA 1/3';document.getElementById('trackLabel').textContent=(trackLabels[trackName]||trackName).toUpperCase()}
 function bind(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('active')},off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('active')};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(x=>el.addEventListener(x,off))}bind('left','left');bind('right','right');bind('gas','gas');bind('brake','brake');
 document.getElementById('camera').onclick=()=>camMode=(camMode+1)%3;document.getElementById('start').onclick=()=>{rebuild();playing=true;document.getElementById('menu').style.display='none';last=performance.now()};
-function update(dt){if(!playing)return;elapsed+=dt;const accel=keys.gas?24:0,braking=keys.brake?36:0;speed+=(accel-braking-speed*.62)*dt;speed=THREE.MathUtils.clamp(speed,0,78);steer=(keys.left?1:0)-(keys.right?1:0);lateral+=steer*(.8+speed*.035)*dt;lateral*=Math.pow(.965,dt*60);lateral=THREE.MathUtils.clamp(lateral,-roadWidth*.56,roadWidth*.56);const old=carPos;carPos=(carPos+speed*dt/curve.getLength())%1;const p=curve.getPointAt(carPos),dir=curve.getTangentAt(carPos),side=new THREE.Vector3(-dir.z,0,dir.x);car.position.copy(p).addScaledVector(side,lateral);car.position.y=.1;car.rotation.y=Math.atan2(dir.x,dir.z)+steer*.12;const km=Math.round(speed*3.6);document.getElementById('speed').innerHTML=km+' <small>km/h</small>';document.getElementById('time').textContent=new Date(elapsed*1000).toISOString().slice(14,19)+'.'+Math.floor((elapsed%1)*10);if(carPos<.02&&old>.95){lap++;document.getElementById('lap').textContent='VOLTA '+Math.min(lap,3)+'/3';if(lap>3){playing=false;document.getElementById('menu').style.display='flex';document.querySelector('#menuCard p').textContent='Corrida concluída! Escolha um circuito para correr novamente.'}}
-let offset,lookAt;if(camMode===0){offset=new THREE.Vector3(0,6,12).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);lookAt=car.position.clone().add(new THREE.Vector3(0,1,-5).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y))}else if(camMode===1){offset=new THREE.Vector3(0,2.1,-.2).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);lookAt=car.position.clone().add(new THREE.Vector3(0,1,-15).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y))}else{offset=new THREE.Vector3(0,22,1);lookAt=car.position}camera.position.lerp(car.position.clone().add(offset),.12);camera.lookAt(lookAt)}
+function nearestTrackPoint(pos){let best=Infinity,bestT=0,bestPoint=null,bestDir=null;const samples=700;for(let i=0;i<samples;i++){const t=i/samples,p=curve.getPointAt(t),d=p.distanceToSquared(pos);if(d<best){best=d;bestT=t;bestPoint=p;bestDir=curve.getTangentAt(t)}}return {distance:Math.sqrt(best),t:bestT,point:bestPoint,dir:bestDir}}
+function update(dt){if(!playing)return;elapsed+=dt;
+// A direção agora é controlada pelo jogador; o carro não percorre mais a linha central sozinho.
+const accel=keys.gas?22:0,braking=keys.brake?34:0;speed+=(accel-braking-speed*.48)*dt;speed=THREE.MathUtils.clamp(speed,0,66);
+steer=(keys.left?1:0)-(keys.right?1:0);
+const speedFactor=THREE.MathUtils.clamp(speed/12,0,1.25);
+heading+=steer*1.75*speedFactor*dt;
+const forward=new THREE.Vector3(-Math.sin(heading),0,-Math.cos(heading));
+carWorldPos.addScaledVector(forward,speed*dt);
+const track=nearestTrackPoint(carWorldPos);carPos=track.t;
+// Fora do asfalto, o carro perde velocidade; não é reposicionado automaticamente na pista.
+if(track.distance>roadWidth*.43)speed=Math.max(0,speed-(track.distance>roadWidth*.9?26:11)*dt);
+if(track.distance>roadWidth*1.6)speed=Math.max(0,speed-35*dt);
+if(previousTrackT>.88&&track.t<.12&&speed>2){lap++;document.getElementById('lap').textContent='VOLTA '+Math.min(lap,3)+'/3';if(lap>3){playing=false;document.getElementById('menu').style.display='flex';document.querySelector('#menuCard p').textContent='Corrida concluída! Escolha um circuito para correr novamente.'}}
+previousTrackT=track.t;
+car.position.copy(carWorldPos);car.rotation.y=heading;
+const km=Math.round(speed*3.6);document.getElementById('speed').innerHTML=km+' <small>km/h</small>';document.getElementById('time').textContent=new Date(elapsed*1000).toISOString().slice(14,19)+'.'+Math.floor((elapsed%1)*10);
+let offset,lookAt;if(camMode===0){offset=new THREE.Vector3(0,5.5,0).addScaledVector(forward,-12);lookAt=carWorldPos.clone().addScaledVector(forward,7).add(new THREE.Vector3(0,1,0))}else if(camMode===1){offset=new THREE.Vector3(0,2.1,0).addScaledVector(forward,1.4);lookAt=carWorldPos.clone().addScaledVector(forward,18).add(new THREE.Vector3(0,1,0))}else{offset=new THREE.Vector3(0,22,1);lookAt=carWorldPos.clone()}
+camera.position.lerp(carWorldPos.clone().add(offset),.14);camera.lookAt(lookAt)}
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
