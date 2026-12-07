@@ -1,103 +1,166 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Racing F1 — Temporada 2026</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08121b">
+<title>Racing F1</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:Arial,sans-serif}canvas{display:block}
-#hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:7px;pointer-events:none;z-index:2}.panel{background:#07111ddd;border:1px solid #ffffff35;border-radius:10px;padding:8px 10px;font-weight:bold;text-shadow:0 1px 2px #000}#speed{font-size:21px}
-#menu{position:fixed;inset:0;z-index:5;background:linear-gradient(#06111acc,#06111af2);display:flex;align-items:center;justify-content:center;padding:18px}#menuCard{width:min(440px,100%);background:#132331;border:1px solid #ffffff38;border-radius:18px;padding:22px;box-shadow:0 12px 50px #0009}h1{margin:0 0 5px;font-size:30px;letter-spacing:1px}small{color:#b8c9d7}select,button{font-size:16px;border:0;border-radius:10px;padding:12px}select{width:100%;margin:17px 0;background:#edf3f8;color:#111}button{background:#e32636;color:white;font-weight:bold}#start{width:100%}
-#controls{position:fixed;z-index:3;bottom:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.cluster{display:flex;gap:9px}.ctrl{pointer-events:auto;width:64px;height:60px;background:#0b172ddd;border:1px solid #ffffff66;border-radius:14px;color:white;font-size:24px;touch-action:none;user-select:none}.pedal{width:76px;height:68px;font-size:14px}.active{background:#e32636!important}#camera{position:fixed;z-index:3;right:12px;top:68px;background:#0b172ddd;border:1px solid #ffffff66;color:white;border-radius:9px;padding:9px}#hint{position:fixed;z-index:2;bottom:92px;left:0;right:0;text-align:center;color:#ffffffb0;font-size:12px;pointer-events:none}
-</style></head><body>
-<div id="hud"><div class="panel"><div id="lap">VOLTA 1/3</div><small id="time">00:00.0</small><br><small id="trackLabel">AUSTRÁLIA • ALBERT PARK</small></div><div class="panel" id="speed">0 <small>km/h</small></div><div class="panel" id="pos">P 1/5</div></div>
-<button id="camera">CÂMERA</button><div id="hint">Use ◀ ▶ para virar • acelere e freie manualmente</div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08121b;color:#fff;font-family:Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:env(safe-area-inset-top,8px);left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:4}
+.panel{background:#07111ddd;border:1px solid #ffffff35;border-radius:10px;padding:7px 11px;font-weight:bold;text-shadow:0 1px 2px #000;min-width:72px}
+#speed{font-size:21px}small{color:#bdcbd6}
+#controls{position:fixed;bottom:env(safe-area-inset-bottom,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:5}
+.cluster{display:flex;gap:9px}.ctrl{pointer-events:auto;width:66px;height:62px;background:#0b172ddd;border:1px solid #ffffff65;border-radius:14px;color:white;font-size:25px;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none}.pedal{width:78px;height:70px;font-size:14px}.active{background:#e32636!important}
+#camera,#pause{position:fixed;top:65px;z-index:5;background:#0b172ddd;border:1px solid #ffffff65;color:white;border-radius:9px;padding:9px 12px;font-weight:bold}#camera{right:12px}#pause{right:105px}
+#hint{position:fixed;bottom:92px;left:0;right:0;text-align:center;color:#ffffffb0;font-size:12px;pointer-events:none;z-index:3}
+#menu{position:fixed;inset:0;background:linear-gradient(135deg,#06111aeF,#10283beF);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;overflow:auto}
+#menuCard{width:min(470px,94vw);max-height:94vh;overflow:auto;background:#132331;border:1px solid #ffffff35;border-radius:18px;padding:20px;box-shadow:0 12px 50px #000b}
+h1{margin:0 0 4px;font-size:29px;letter-spacing:1px}#menuCard p{line-height:1.4}select,button{font-size:16px;border:0;border-radius:10px;padding:12px}select{width:100%;margin:12px 0;background:#edf3f8;color:#111}button{background:#e32636;color:white;font-weight:bold}#start{width:100%}.sub{color:#b8c9d7;font-size:12px}
+#portrait{display:none;position:fixed;inset:0;background:#07111b;z-index:20;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:bold}
+@media(orientation:portrait){#portrait{display:flex}#menu{display:none!important}}
+@media(orientation:landscape) and (max-height:430px){#menuCard{padding:12px}h1{font-size:22px}#menuCard p{margin:7px 0}select{margin:7px 0;padding:8px}#controls{bottom:7px}.ctrl{height:52px;width:58px}.pedal{height:58px;width:70px}#hint{bottom:68px}}
+</style>
+</head>
+<body>
+<div id="portrait">↻<br><br>Gire o celular para jogar na horizontal</div>
+<div id="hud"><div class="panel"><div id="lap">VOLTA 1/3</div><small id="time">00:00.0</small></div><div class="panel" id="speed">0 <small>km/h</small></div><div class="panel" id="pos">P 1/5</div></div>
+<button id="camera">CÂMERA</button><button id="pause">PAUSAR</button>
+<div id="hint">◀ ▶ DIREÇÃO · FREAR · ACELERAR</div>
 <div id="controls"><div class="cluster"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><div class="cluster"><button class="ctrl pedal" id="brake">FREAR</button><button class="ctrl pedal" id="gas">ACELERAR</button></div></div>
-<div id="menu"><div id="menuCard"><h1>RACING F1</h1><small>Protótipo 3D • Calendário 2026</small><p>23 etapas • escolha qualquer circuito</p><select id="track">
-<option value="melbourne">01 • 🇦🇺 Austrália — Albert Park</option>
-<option value="shanghai">02 • 🇨🇳 China — Xangai</option>
-<option value="suzuka">03 • 🇯🇵 Japão — Suzuka</option>
-<option value="miami">04 • 🇺🇸 Miami — Miami International</option>
-<option value="montreal">05 • 🇨🇦 Canadá — Gilles-Villeneuve</option>
-<option value="monaco">06 • 🇲🇨 Mônaco — Monte Carlo</option>
-<option value="barcelona">07 • 🇪🇸 Espanha — Barcelona-Catalunya</option>
-<option value="spielberg">08 • 🇦🇹 Áustria — Red Bull Ring</option>
-<option value="silverstone">09 • 🇬🇧 Reino Unido — Silverstone</option>
-<option value="spa">10 • 🇧🇪 Bélgica — Spa-Francorchamps</option>
-<option value="hungaroring">11 • 🇭🇺 Hungria — Hungaroring</option>
-<option value="zandvoort">12 • 🇳🇱 Países Baixos — Zandvoort</option>
-<option value="monza">13 • 🇮🇹 Itália — Monza</option>
-<option value="madrid">14 • 🇪🇸 Espanha — Madrid</option>
-<option value="baku">15 • 🇦🇿 Azerbaijão — Baku</option>
-<option value="sepang">16 • 🇲🇾 Malásia — Sepang</option>
-<option value="singapore">17 • 🇸🇬 Singapura — Marina Bay</option>
-<option value="austin">18 • 🇺🇸 Estados Unidos — Circuit of the Americas</option>
-<option value="mexico">19 • 🇲🇽 México — Hermanos Rodríguez</option>
-<option value="interlagos">20 • 🇧🇷 Brasil — Interlagos</option>
-<option value="vegas">21 • 🇺🇸 Las Vegas — Strip Circuit</option>
-<option value="lusail">22 • 🇶🇦 Catar — Lusail</option>
-<option value="yasmarina">23 • 🇦🇪 Abu Dhabi — Yas Marina</option>
-</select><button id="start">INICIAR CORRIDA</button><p><small>Projeto independente inspirado em jogos de corrida. Os circuitos desta versão são protótipos visuais inspirados nos locais reais; os traçados ainda serão refinados.</small></p></div></div>
+<div id="menu"><div id="menuCard"><h1>RACING F1</h1><small>PROTÓTIPO DE CORRIDA • MODO PAISAGEM</small><p>Escolha uma etapa do calendário:</p><select id="track"></select><button id="start">INICIAR CORRIDA</button><p class="sub">Os circuitos têm traçados e cenários estilizados inspirados nos locais reais. Ainda não são réplicas oficiais de engenharia.</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5df);scene.fog=new THREE.Fog(0x9bc5df,110,330);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,600);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x50634b,2.0));const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(-45,80,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.82)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const grass=mat(0x397c48),asphalt=mat(0x30343a,.95),white=mat(0xf2f2ed),red=mat(0xd92732),dark=mat(0x14191e),carPaint=mat(0xe31c35,.32),glass=mat(0x162b3b,.2),water=mat(0x397f9e,.28),standMat=mat(0x7d8994),yellow=mat(0xf1c84b);
-let curve,roadWidth=12,car,carPos=0,speed=0,steer=0,elapsed=0,lap=1,camMode=0,playing=false,trackName='melbourne',last=performance.now(),carWorldPos=new THREE.Vector3(),heading=0,previousTrackT=0;
+
+const tracks=[
+['Austrália','Melbourne','melbourne',[
+[-39,-23],[-32,-29],[-21,-31],[-8,-29],[5,-25],[19,-21],[31,-15],[37,-7],
+[36,1],[31,8],[25,13],[20,19],[12,24],[2,27],[-9,28],[-20,25],[-29,19],
+[-35,11],[-38,2],[-36,-7],[-31,-13],[-24,-17],[-16,-18],[-10,-14],[-8,-7],
+[-11,-1],[-19,1],[-27,-2],[-32,-9],[-36,-16]
+]],
+['China','Xangai','shanghai',[
+[-39,22],[-36,13],[-32,5],[-26,-1],[-19,-4],[-12,-5],[-7,-8],[-6,-15],
+[-11,-21],[-18,-23],[-24,-20],[-27,-14],[-26,-7],[-21,-1],[-14,3],[-6,5],
+[3,7],[12,10],[20,13],[27,16],[34,17],[38,12],[37,4],[32,-3],[25,-8],
+[18,-12],[12,-17],[8,-23],[3,-28],[-5,-30],[-14,-27],[-21,-21],[-25,-14],
+[-24,-7],[-18,-2],[-10,1],[-2,2],[7,1],[16,-1],[25,-4],[33,-8],[38,-14],
+[39,-22],[33,-27],[24,-29],[14,-29],[4,-28],[-7,-26],[-18,-23],[-29,-18],
+[-36,-10],[-39,0]
+]],
+['Japão','Suzuka','suzuka',[
+[34,24],[25,26],[15,25],[7,20],[2,13],[-4,9],[-11,10],[-17,15],[-24,16],
+[-30,11],[-32,3],[-29,-5],[-23,-10],[-15,-12],[-8,-10],[-2,-5],[5,-1],
+[13,-1],[20,-5],[25,-12],[26,-20],[21,-25],[13,-27],[5,-25],[-2,-20],
+[-7,-13],[-9,-5],[-8,3],[-5,10],[-1,16],[4,21],[10,25],[17,28],[24,28],
+[31,26]
+]],
+['Estados Unidos','Miami','miami',[[-38,-25],[-12,-30],[12,-26],[35,-12],[36,12],[17,28],[-12,29],[-34,13],[-24,-2],[1,-6],[20,4]]],
+['Canadá','Montreal','montreal',[[-36,-20],[-8,-28],[20,-24],[37,-8],[30,12],[10,26],[-18,25],[-38,8],[-18,-1],[5,4]]],
+['Mônaco','Monte Carlo','monaco',[[-30,-20],[-8,-29],[16,-22],[30,-8],[20,5],[32,18],[12,28],[-10,20],[-28,7],[-36,-5]]],
+['Espanha','Barcelona','barcelona',[[-36,-24],[-8,-32],[20,-26],[37,-7],[30,15],[10,28],[-20,25],[-38,8],[-20,-2],[4,3]]],
+['Áustria','Spielberg','spielberg',[[-34,-22],[-12,-30],[18,-24],[34,-7],[24,10],[8,28],[-18,24],[-36,7]]],
+['Reino Unido','Silverstone','silverstone',[[-38,-20],[-20,-32],[5,-27],[30,-18],[40,1],[24,22],[0,30],[-22,24],[-40,6],[-18,-3],[8,4]]],
+['Bélgica','Spa-Francorchamps','spa',[[-35,-24],[-14,-30],[8,-22],[30,-30],[40,-8],[28,12],[12,30],[-12,25],[-34,12],[-26,-3]]],
+['Hungria','Budapeste','hungaroring',[[-34,-18],[-10,-30],[16,-26],[36,-10],[30,12],[10,27],[-16,28],[-38,10],[-24,-4]]],
+['Países Baixos','Zandvoort','zandvoort',[[-35,-22],[-12,-31],[12,-26],[34,-12],[39,9],[20,28],[-8,30],[-32,16],[-40,-2]]],
+['Itália','Monza','monza',[[-38,-23],[0,-28],[38,-20],[42,-2],[32,20],[0,28],[-36,20],[-42,0]]],
+['Espanha','Madrid','madrid',[[-36,-25],[-8,-31],[18,-25],[36,-7],[27,12],[8,28],[-18,25],[-38,8],[-20,-4],[4,2]]],
+['Azerbaijão','Baku','baku',[[-38,-20],[-12,-28],[15,-25],[38,-10],[33,9],[16,26],[-10,24],[-34,10],[-22,-3]]],
+['Malásia','Sepang','sepang',[[-36,-22],[-14,-30],[12,-27],[35,-12],[34,10],[12,29],[-14,27],[-38,10],[-22,-2],[5,1]]],
+['Singapura','Marina Bay','singapore',[[-34,-24],[-8,-30],[20,-22],[36,-4],[25,16],[5,28],[-20,24],[-38,5],[-20,-5],[5,1]]],
+['Estados Unidos','Austin','austin',[[-36,-25],[-12,-31],[12,-25],[35,-10],[28,8],[8,25],[-15,29],[-36,10],[-20,-3],[4,1]]],
+['México','Cidade do México','mexico',[[-36,-22],[-12,-30],[16,-25],[37,-8],[29,14],[6,28],[-20,23],[-38,5],[-18,-4],[8,2]]],
+['Brasil','São Paulo • Interlagos','interlagos',[[-34,-5],[-27,-28],[-8,-36],[17,-31],[34,-13],[28,7],[10,14],[5,31],[-13,35],[-33,21],[-42,4]]],
+['Estados Unidos','Las Vegas','vegas',[[-38,-24],[-12,-30],[18,-24],[38,-8],[30,12],[10,28],[-18,24],[-38,6],[-20,-4],[4,1]]],
+['Catar','Lusail','lusail',[[-36,-24],[-10,-30],[18,-24],[37,-8],[30,15],[8,28],[-18,25],[-38,7]]],
+['Abu Dhabi','Yas Marina','yasmarina',[[-36,-22],[-12,-30],[14,-25],[36,-10],[34,12],[15,27],[-12,28],[-36,10],[-22,-4],[2,1]]]
+];
+
+const select=document.getElementById('track');
+tracks.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${String(i+1).padStart(2,'0')} • ${t[0]} — ${t[1]}`;select.appendChild(o)});
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b7d0);scene.fog=new THREE.Fog(0x91b7d0,105,300);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,600);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x435344,2.0));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const grass=mat(0x397b43),asphalt=mat(0x30343a),white=mat(0xf2f2ed),red=mat(0xd92732),dark=mat(0x14191e),glass=mat(0x162b3b,.2),runoff=mat(0xb7b0a0);
+let curve,car,carPos=0,speed=0,elapsed=0,lap=1,camMode=0,playing=false,paused=false,last=performance.now(),roadWidth=12;
 const keys={left:false,right:false,gas:false,brake:false};
-const layouts={
-melbourne:[[-38,-18],[-27,-34],[-7,-39],[15,-34],[34,-20],[39,-3],[31,9],[38,23],[24,34],[4,36],[-11,29],[-24,34],[-39,23],[-42,7],[-32,-3],[-23,5],[-13,0],[-6,-13],[8,-17],[21,-10],[23,5],[12,16],[-5,18],[-20,12],[-30,1]],
-interlagos:[[-34,-5],[-27,-28],[-8,-36],[17,-31],[34,-13],[28,7],[10,14],[5,31],[-13,35],[-33,21],[-42,4]],
-monza:[[-38,-24],[0,-29],[38,-24],[43,-5],[35,20],[8,28],[-25,24],[-42,8],[-38,-24]],
-silverstone:[[-34,-25],[-8,-34],[18,-29],[38,-12],[32,12],[12,31],[-15,34],[-38,18],[-44,-3]],
-monaco:[[-24,-18],[-5,-27],[20,-22],[31,-7],[20,5],[29,20],[8,29],[-13,20],[-29,6],[-34,-8]]};
-const calendarTracks=['melbourne','shanghai','suzuka','miami','montreal','monaco','barcelona','spielberg','silverstone','spa','hungaroring','zandvoort','monza','madrid','baku','sepang','singapore','austin','mexico','interlagos','vegas','lusail','yasmarina'];
-// Formas provisórias próprias para cada etapa ainda sem desenho manual do traçado.
-function makeLayout(seed){const pts=[],count=28;for(let i=0;i<count;i++){const a=(i/count)*Math.PI*2;const r=1+0.19*Math.sin(2*a+seed*.71)+0.12*Math.cos(3*a+seed*.43)+0.075*Math.sin(5*a+seed);let x=Math.cos(a)*r*(34+(seed%4)*1.7);let z=Math.sin(a)*r*(25+((seed*3)%5)*1.6);x+=Math.sin(a*2+seed)*5;z+=Math.cos(a*3+seed*.4)*3;pts.push([x,z]);}return pts;}
-calendarTracks.forEach((key,i)=>{if(!layouts[key])layouts[key]=makeLayout(i+2)});
-const trackLabels={melbourne:'Austrália • Albert Park',shanghai:'China • Xangai',suzuka:'Japão • Suzuka',miami:'Miami • Miami International',montreal:'Canadá • Gilles-Villeneuve',monaco:'Mônaco • Monte Carlo',barcelona:'Espanha • Barcelona-Catalunya',spielberg:'Áustria • Red Bull Ring',silverstone:'Reino Unido • Silverstone',spa:'Bélgica • Spa-Francorchamps',hungaroring:'Hungria • Hungaroring',zandvoort:'Países Baixos • Zandvoort',monza:'Itália • Monza',madrid:'Espanha • Madrid',baku:'Azerbaijão • Baku',sepang:'Malásia • Sepang',singapore:'Singapura • Marina Bay',austin:'Estados Unidos • Circuit of the Americas',mexico:'México • Hermanos Rodríguez',interlagos:'Brasil • Interlagos',vegas:'Las Vegas • Strip Circuit',lusail:'Catar • Lusail',yasmarina:'Abu Dhabi • Yas Marina'};
-function box(w,h,d,material,x,y,z,rot=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.y=rot;m.castShadow=true;m.receiveShadow=true;m.userData.world=true;scene.add(m);return m}
-function roadMesh(points){const pts=points.map(p=>new THREE.Vector3(p[0],.09,p[1]));curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');const n=480,verts=[],inds=[];for(let i=0;i<=n;i++){const t=i/n,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);for(const s of [-1,1]){const v=p.clone().addScaledVector(side,s*roadWidth/2);verts.push(v.x,v.y,v.z)}}for(let i=0;i<n;i++){const a=i*2,b=a+1,c=a+2,d=a+3;inds.push(a,c,b,b,c,d)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,asphalt);m.receiveShadow=true;m.userData.world=true;scene.add(m);
-// zebras vermelhas e brancas nas duas bordas
-for(let side of [-1,1])for(let i=0;i<240;i++){const t=i/240,p=curve.getPointAt(t),tan=curve.getTangentAt(t),v=new THREE.Vector3(-tan.z,0,tan.x);const stripe=new THREE.Mesh(new THREE.BoxGeometry(.72,.13,.92),i%2?white:red);stripe.position.copy(p).addScaledVector(v,side*(roadWidth/2+.42));stripe.position.y=.17;stripe.rotation.y=Math.atan2(tan.x,tan.z);stripe.userData.world=true;scene.add(stripe)}
-// linha de largada
-const start=curve.getPointAt(0),tan=curve.getTangentAt(0);const line=box(roadWidth,.035,.42,white,start.x,.19,start.z,Math.atan2(tan.x,tan.z));
+
+function mark(obj){obj.userData.world=true;scene.add(obj);return obj}
+function roadMesh(points){
+ const pts=points.map(p=>new THREE.Vector3(p[0],.08,p[1]));curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');
+ const n=480,verts=[],inds=[];
+ for(let i=0;i<=n;i++){const t=i/n,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);for(const s of [-1,1]){const v=p.clone().addScaledVector(side,s*roadWidth/2);verts.push(v.x,v.y,v.z)}}
+ for(let i=0;i<n;i++){let a=i*2,b=a+1,c=a+2,d=a+3;inds.push(a,c,b,b,c,d)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,asphalt);m.receiveShadow=true;mark(m);
+ // runoff apron and kerbs, alternating red/white blocks
+ for(let side of [-1,1]){
+  for(let i=0;i<180;i++){const t=i/180,p=curve.getPointAt(t),tan=curve.getTangentAt(t),v=new THREE.Vector3(-tan.z,0,tan.x);
+   const apron=new THREE.Mesh(new THREE.BoxGeometry(1.1,.035,1.05),runoff);apron.position.copy(p).addScaledVector(v,side*(roadWidth/2+1.35));apron.position.y=.055;apron.rotation.y=Math.atan2(tan.x,tan.z);mark(apron);
+   const kerb=new THREE.Mesh(new THREE.BoxGeometry(.72,.16,1.05),i%2?white:red);kerb.position.copy(p).addScaledVector(v,side*(roadWidth/2+.42));kerb.position.y=.16;kerb.rotation.y=Math.atan2(tan.x,tan.z);mark(kerb);
+  }
+ }
 }
-function buildCar(){const group=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.75,.42,3.5),carPaint);body.position.y=.63;body.castShadow=true;group.add(body);const nose=new THREE.Mesh(new THREE.ConeGeometry(.56,2.1,4),carPaint);nose.rotation.x=Math.PI/2;nose.rotation.z=Math.PI/4;nose.position.set(0,.56,-2.25);group.add(nose);const cockpit=new THREE.Mesh(new THREE.SphereGeometry(.53,16,10),glass);cockpit.scale.set(.8,.5,1.05);cockpit.position.set(0,1,.12);group.add(cockpit);for(const z of [-1.15,1.22])for(const x of [-.98,.98]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.27,18),dark);w.rotation.z=Math.PI/2;w.position.set(x,.45,z);group.add(w)}const wing=new THREE.Mesh(new THREE.BoxGeometry(2.45,.12,.55),dark);wing.position.set(0,.69,1.72);group.add(wing);return group}
-function addLake(){const lake=new THREE.Mesh(new THREE.CircleGeometry(32,64),water);lake.rotation.x=-Math.PI/2;lake.scale.set(1.38,.72,1);lake.position.set(0,-.055,0);lake.userData.world=true;scene.add(lake);}
-function addMelbourneDetails(){
-// gramado do parque e árvores em grupos ao redor do circuito
-for(let i=0;i<88;i++){const t=i/88,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);for(const s of [-1,1]){const pos=p.clone().addScaledVector(side,s*(22+(i%4)*2.8));const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.8,7),mat(0x65452d));trunk.position.set(pos.x,.9,pos.z);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.25,8,7),mat(i%3?0x28613a:0x39774a));crown.position.set(pos.x,2.5,pos.z);trunk.userData.world=true;crown.userData.world=true;scene.add(trunk,crown)}}
-// arquibancadas distribuídas em trechos do circuito
-for(let i=0;i<9;i++){const t=(i*.107+.025)%1,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x),s=i%2?1:-1;const pos=p.clone().addScaledVector(side,s*17);const rot=Math.atan2(tan.x,tan.z);box(15,3.2,5,standMat,pos.x,1.65,pos.z,rot);for(let r=0;r<4;r++)box(14,.16,.22,mat(r%2?0xd6dce0:0x48535c),pos.x,2.5+r*.34,pos.z-1.5+r*.7,rot)}
-// placas de pista
-for(let i=0;i<8;i++){const t=i/8,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const pos=p.clone().addScaledVector(side,i%2?10:-10);box(2.6,1.25,.18,mat(0x152a3a),pos.x,2.2,pos.z,Math.atan2(tan.x,tan.z));}
+function buildCar(color=0xe31c35){
+ const group=new THREE.Group(),paint=mat(color,.28),carbon=mat(0x11151a,.55),tyre=mat(0x090b0d,.95);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.45,.42,3.5),paint);body.position.y=.66;body.castShadow=true;group.add(body);
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.48,2.6,4),paint);nose.rotation.x=Math.PI/2;nose.rotation.z=Math.PI/4;nose.position.set(0,.57,-2.25);group.add(nose);
+ const cockpit=new THREE.Mesh(new THREE.SphereGeometry(.52,18,12),glass);cockpit.scale.set(.72,.55,1.1);cockpit.position.set(0,1.03,.1);group.add(cockpit);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(.49,.055,8,24,Math.PI),carbon);halo.rotation.x=Math.PI/2;halo.position.set(0,1.2,.1);group.add(halo);
+ for(const z of [-1.18,1.22])for(const x of [-.98,.98]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.32,20),tyre);w.rotation.z=Math.PI/2;w.position.set(x,.48,z);group.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.335,16),mat(0x777b80));hub.rotation.z=Math.PI/2;hub.position.copy(w.position);group.add(hub)}
+ const frontWing=new THREE.Mesh(new THREE.BoxGeometry(2.45,.12,.5),carbon);frontWing.position.set(0,.43,-2.25);group.add(frontWing);
+ const rearWing=new THREE.Mesh(new THREE.BoxGeometry(2.15,.16,.48),carbon);rearWing.position.set(0,1.05,1.72);group.add(rearWing);
+ const pillar=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.12),carbon);pillar.position.set(0,.82,1.65);group.add(pillar);
+ const sidepod=new THREE.Mesh(new THREE.BoxGeometry(.55,.35,1.45),paint);sidepod.position.set(.85,.62,.2);group.add(sidepod);const sidepod2=sidepod.clone();sidepod2.position.x=-.85;group.add(sidepod2);
+ return group;
 }
-function addOtherDetails(){for(let i=0;i<50;i++){const t=i/50,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const pos=p.clone().addScaledVector(side,(i%2?1:-1)*(20+(i%3)*3));const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.28,2,7),mat(0x65452d));trunk.position.set(pos.x,1,pos.z);const top=new THREE.Mesh(new THREE.ConeGeometry(1.35,4,7),mat(0x205a32));top.position.set(pos.x,3.5,pos.z);trunk.userData.world=top.userData.world=true;scene.add(trunk,top)}}
-function clearWorld(){for(let i=scene.children.length-1;i>=0;i--)if(scene.children[i].userData.world)scene.remove(scene.children[i])}
-function addWorld(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.09;ground.receiveShadow=true;ground.userData.world=true;scene.add(ground);roadMesh(layouts[trackName]);if(trackName==='melbourne'){addLake();addMelbourneDetails()}else addOtherDetails()}
-function rebuild(){clearWorld();trackName=document.getElementById('track').value;addWorld();if(car)scene.remove(car);car=buildCar();scene.add(car);carPos=0;speed=0;lap=1;elapsed=0;carWorldPos.copy(curve.getPointAt(0));carWorldPos.y=.1;const initialDir=curve.getTangentAt(0);heading=Math.atan2(-initialDir.x,-initialDir.z);previousTrackT=0;car.position.copy(carWorldPos);car.rotation.y=heading;document.getElementById('lap').textContent='VOLTA 1/3';document.getElementById('trackLabel').textContent=(trackLabels[trackName]||trackName).toUpperCase()}
-function bind(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('active')},off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('active')};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(x=>el.addEventListener(x,off))}bind('left','left');bind('right','right');bind('gas','gas');bind('brake','brake');
-document.getElementById('camera').onclick=()=>camMode=(camMode+1)%3;document.getElementById('start').onclick=()=>{rebuild();playing=true;document.getElementById('menu').style.display='none';last=performance.now()};
-function nearestTrackPoint(pos){let best=Infinity,bestT=0,bestPoint=null,bestDir=null;const samples=700;for(let i=0;i<samples;i++){const t=i/samples,p=curve.getPointAt(t),d=p.distanceToSquared(pos);if(d<best){best=d;bestT=t;bestPoint=p;bestDir=curve.getTangentAt(t)}}return {distance:Math.sqrt(best),t:bestT,point:bestPoint,dir:bestDir}}
-function update(dt){if(!playing)return;elapsed+=dt;
-// A direção agora é controlada pelo jogador; o carro não percorre mais a linha central sozinho.
-const accel=keys.gas?22:0,braking=keys.brake?34:0;speed+=(accel-braking-speed*.48)*dt;speed=THREE.MathUtils.clamp(speed,0,66);
-steer=(keys.left?1:0)-(keys.right?1:0);
-const speedFactor=THREE.MathUtils.clamp(speed/12,0,1.25);
-heading+=steer*1.75*speedFactor*dt;
-const forward=new THREE.Vector3(-Math.sin(heading),0,-Math.cos(heading));
-carWorldPos.addScaledVector(forward,speed*dt);
-const track=nearestTrackPoint(carWorldPos);carPos=track.t;
-// Fora do asfalto, o carro perde velocidade; não é reposicionado automaticamente na pista.
-if(track.distance>roadWidth*.43)speed=Math.max(0,speed-(track.distance>roadWidth*.9?26:11)*dt);
-if(track.distance>roadWidth*1.6)speed=Math.max(0,speed-35*dt);
-if(previousTrackT>.88&&track.t<.12&&speed>2){lap++;document.getElementById('lap').textContent='VOLTA '+Math.min(lap,3)+'/3';if(lap>3){playing=false;document.getElementById('menu').style.display='flex';document.querySelector('#menuCard p').textContent='Corrida concluída! Escolha um circuito para correr novamente.'}}
-previousTrackT=track.t;
-car.position.copy(carWorldPos);car.rotation.y=heading;
-const km=Math.round(speed*3.6);document.getElementById('speed').innerHTML=km+' <small>km/h</small>';document.getElementById('time').textContent=new Date(elapsed*1000).toISOString().slice(14,19)+'.'+Math.floor((elapsed%1)*10);
-let offset,lookAt;if(camMode===0){offset=new THREE.Vector3(0,5.5,0).addScaledVector(forward,-12);lookAt=carWorldPos.clone().addScaledVector(forward,7).add(new THREE.Vector3(0,1,0))}else if(camMode===1){offset=new THREE.Vector3(0,2.1,0).addScaledVector(forward,1.4);lookAt=carWorldPos.clone().addScaledVector(forward,18).add(new THREE.Vector3(0,1,0))}else{offset=new THREE.Vector3(0,22,1);lookAt=carWorldPos.clone()}
-camera.position.lerp(carWorldPos.clone().add(offset),.14);camera.lookAt(lookAt)}
-function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script></body></html>
+function addGrandstand(t,sideOffset=17){
+ const p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);
+ const stand=new THREE.Group();for(let r=0;r<4;r++){const step=new THREE.Mesh(new THREE.BoxGeometry(13,.55,1.15),mat(r%2?0x7c8992:0x596774));step.position.set(0,1+r*.58,-1.2+r*.65);stand.add(step)}
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(14,.28,4.5),mat(0x273440));roof.position.y=3.7;stand.add(roof);
+ stand.position.copy(p).addScaledVector(side,sideOffset);stand.position.y=.2;stand.rotation.y=Math.atan2(tan.x,tan.z);mark(stand);
+}
+function addWorld(){
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(650,650),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.1;ground.receiveShadow=true;mark(ground);
+ const pts=tracks[Number(select.value)][3];roadMesh(pts);
+ // pit complex, pit lane buildings, control tower
+ for(let i=0;i<3;i++){const t=(.02+i*.018)%1,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const building=new THREE.Mesh(new THREE.BoxGeometry(16,4.5,5),mat(i===1?0x9ba7af:0x586675));building.position.copy(p).addScaledVector(side,18);building.position.y=2.2;building.rotation.y=Math.atan2(tan.x,tan.z);mark(building);const roof=new THREE.Mesh(new THREE.BoxGeometry(16,.4,5.3),mat(0x26323c));roof.position.copy(building.position);roof.position.y=4.6;roof.rotation.y=building.rotation.y;mark(roof)}
+ const selected=Number(select.value);
+ const standCount=selected===0?9:(selected===1?8:10);
+ for(let i=0;i<standCount;i++)addGrandstand((.055+i*(.89/standCount))%1,i%2?19:-19);
+ for(let i=0;i<56;i++){const t=i/56,p=curve.getPointAt(t),tan=curve.getTangentAt(t),side=new THREE.Vector3(-tan.z,0,tan.x);const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.28,1.8,7),mat(0x65452d));trunk.position.y=.9;const top=new THREE.Mesh(new THREE.ConeGeometry(1.25,3.4,7),mat(0x205a32));top.position.y=3;tree.add(trunk,top);tree.position.copy(p).addScaledVector(side,(i%2?1:-1)*(25+(i%4)*2));mark(tree)}
+ // distant city blocks to make the skyline less empty
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=70+(i%3)*8,b=new THREE.Mesh(new THREE.BoxGeometry(5+(i%3)*2,5+(i%5)*2,5),mat(i%2?0x7d8992:0x65717b));b.position.set(Math.cos(a)*r,2+((i%5)*1.1),Math.sin(a)*r);mark(b)}
+}
+function clearWorld(){for(let i=scene.children.length-1;i>=0;i--){const o=scene.children[i];if(o.userData.world||o===car)scene.remove(o)}}
+function rebuild(){clearWorld();addWorld();car=buildCar();scene.add(car);carPos=0;speed=0;lap=1;elapsed=0;document.getElementById('lap').textContent='VOLTA 1/3';document.getElementById('time').textContent='00:00.0'}
+function bind(id,key){const el=document.getElementById(id);const on=e=>{e.preventDefault();keys[key]=true;el.classList.add('active')},off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('active')};el.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(x=>el.addEventListener(x,off))}
+bind('left','left');bind('right','right');bind('gas','gas');bind('brake','brake');
+document.getElementById('camera').onclick=()=>camMode=(camMode+1)%3;
+document.getElementById('pause').onclick=()=>{if(!playing)return;paused=!paused;document.getElementById('pause').textContent=paused?'CONTINUAR':'PAUSAR';if(!paused)last=performance.now()};
+document.getElementById('start').onclick=async()=>{
+ try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}
+ rebuild();playing=true;paused=false;document.getElementById('pause').textContent='PAUSAR';document.getElementById('menu').style.display='none';last=performance.now();
+};
+function update(dt){
+ if(!playing||paused||!curve)return;elapsed+=dt;const accel=keys.gas?29:0,braking=keys.brake?43:0;speed+=(accel-braking-speed*.62)*dt;speed=THREE.MathUtils.clamp(speed,0,88);
+ const steer=(keys.left?1:0)-(keys.right?1:0),old=carPos;carPos=(carPos+speed*dt/curve.getLength())%1;
+ const p=curve.getPointAt(carPos),dir=curve.getTangentAt(carPos),side=new THREE.Vector3(-dir.z,0,dir.x);
+ const lateral=steer*speed*.016;car.position.copy(p).addScaledVector(side,lateral);car.position.y=.1;car.rotation.y=Math.atan2(dir.x,dir.z)+steer*.14;
+ document.getElementById('speed').innerHTML=Math.round(speed*3.6)+' <small>km/h</small>';
+ document.getElementById('time').textContent=new Date(elapsed*1000).toISOString().slice(14,19)+'.'+Math.floor((elapsed%1)*10);
+ if(carPos<old&&old>.9){lap++;document.getElementById('lap').textContent='VOLTA '+Math.min(lap,3)+'/3';if(lap>3){playing=false;document.getElementById('menu').style.display='flex';document.querySelector('#menuCard p').textContent='Corrida concluída! Escolha outro circuito.'}}
+ let offset,lookAt;if(camMode===0){offset=new THREE.Vector3(0,6.5,13).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);lookAt=car.position.clone().add(new THREE.Vector3(0,1,-7).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y))}
+ else if(camMode===1){offset=new THREE.Vector3(0,2.2,-.1).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);lookAt=car.position.clone().add(new THREE.Vector3(0,1,-18).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y))}
+ else{offset=new THREE.Vector3(0,27,2);lookAt=car.position}
+ camera.position.lerp(car.position.clone().add(offset),.11);camera.lookAt(lookAt);
+}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
